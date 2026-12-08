@@ -10,13 +10,27 @@ body {
 }
 
 .container {
-    max-width: 600px;
+    max-width: 680px;
     margin: 0 auto;
     padding: 16px;
 }
 
+.catalog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.catalog-header .btn {
+    width: auto;
+    margin: 0;
+}
+
 h1 {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 24px;
 }
 
@@ -41,13 +55,30 @@ p {
     background: var(--tg-theme-secondary-bg-color, #fff);
 }
 
-.card.selected {
-    border-color: var(--tg-theme-button-color, #2481cc);
+.card h2 {
+    flex: 1;
+    margin: 12px 0 4px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.portrait {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--tg-theme-bg-color, #f4f4f4);
+    color: var(--tg-theme-hint-color, #636363);
+    font-size: 28px;
 }
 
 .card img {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    aspect-ratio: 1;
+    height: 100%;
     object-fit: cover;
     border-radius: 8px;
 }
@@ -68,4 +99,74 @@ p {
 
 .btn:active {
     opacity: 0.8;
+}
+
+.btn.secondary {
+    background: var(--tg-theme-bg-color, #f4f4f4);
+    color: var(--tg-theme-text-color, #222);
+}
+
+.btn.danger {
+    background: #a92535;
+    color: #fff;
+}
+
+dialog {
+    width: min(440px, calc(100% - 32px));
+    padding: 20px;
+    border: 0;
+    border-radius: 14px;
+    color: inherit;
+    background: var(--tg-theme-secondary-bg-color, #fff);
+}
+
+dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+dialog h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.fields {
+    display: grid;
+    gap: 10px;
+}
+
+.fields label {
+    display: grid;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.fields input,
+.fields textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--tg-theme-hint-color, #777);
+    border-radius: 8px;
+    color: inherit;
+    font: inherit;
+    background: var(--tg-theme-bg-color, #fff);
+}
+
+.fields textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.fields .btn {
+    margin: 0;
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+#editor-status {
+    margin: 12px 0 0;
 }

@@ -5,18 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Исторические личности</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=miniapp-1">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 
 <body>
     <main class="container">
-        <h1>Исторические личности</h1>
-        <p>Выберите личность, чтобы узнать о ней подробнее</p>
+        <header class="catalog-header">
+            <h1>Исторические личности</h1>
+            <button type="button" class="btn" id="add-author" hidden>Добавить автора</button>
+        </header>
         <div class="grid" id="people"></div>
     </main>
 
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="app.js"></script>
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="editor-form">
+            <h2 id="editor-title"></h2>
+            <div class="fields" id="editor-fields"></div>
+            <p id="editor-status" role="alert" hidden></p>
+            <div class="dialog-actions">
+                <button type="button" class="btn secondary" id="close-editor">Отмена</button>
+                <button type="submit" class="btn" id="submit-editor">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="app.js?v=miniapp-1"></script>
 </body>
 
 </html>
